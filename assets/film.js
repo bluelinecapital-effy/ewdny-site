@@ -1,6 +1,6 @@
 const $=s=>document.querySelector(s), reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
-if($('.poster')){
- const poster=$('.poster')
+if($('.poster, .open-shell')){
+ const poster=$('.poster, .open-shell')
  const observer=new IntersectionObserver(([e])=>document.body.classList.toggle('onPoster',e.intersectionRatio>.28),{threshold:[0,.28,.3]})
  observer.observe(poster)
  const items=[...document.querySelectorAll('.selection button')], screen=$('.screen')
@@ -22,7 +22,7 @@ if($('.poster')){
  items.forEach(i=>i.hidden=b.dataset.filter!='all'&&i.dataset.category!=b.dataset.filter)
  pick(items.find(i=>!i.hidden))
  })
- pick(items[0])
+ if(items.length){pick(items[0])}
 }
 const handle=$('.compare input')
 if(handle){

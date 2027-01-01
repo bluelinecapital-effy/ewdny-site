@@ -105,7 +105,7 @@ document.querySelector('#open-areas')?.addEventListener('click', async () => {
     }).then(data => {
       neighborhoods = data;
     }).catch(() => {
-      neighborhoods = ['Queens', 'Manhattan', 'Nassau County', 'Fresh Meadows'];
+      neighborhoods = ['Queens', 'Brooklyn', 'Manhattan', 'The Bronx', 'Staten Island', 'Nassau County', 'Suffolk County', 'Fresh Meadows'];
     });
   }
   await areaLoading;

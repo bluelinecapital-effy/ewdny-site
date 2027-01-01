@@ -1,0 +1,61 @@
+/* Minimal PPC landing page helpers — preserves exact EWD NY master design */
+.ppc-page .header .nav-call { display: inline-flex; }
+.ppc-page .header .nav-call span { display: inline; }
+@media (max-width: 740px) {
+  .ppc-page .header .nav-call { display: inline-flex; padding: 9px 12px; font-size: 13px; }
+  .ppc-page .header .nav-call span { display: inline; }
+}
+.ppc-insurance-note {
+  margin-top: 22px;
+  padding: 16px 18px;
+  border-left: 4px solid var(--signal, #ffd600);
+  background: rgba(255, 214, 0, 0.08);
+  color: #f3f3f3;
+  font-size: 14px;
+  line-height: 1.55;
+}
+.ppc-insurance-note strong { color: var(--signal, #ffd600); }
+.ppc-dir-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 18px;
+  margin-top: 22px;
+}
+.ppc-dir-card {
+  border: 1px solid rgba(255,255,255,0.22);
+  background: #111;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  text-decoration: none;
+  color: #fff;
+  transition: border-color .2s, transform .2s;
+}
+.ppc-dir-card:hover { border-color: #ffd600; transform: translateY(-2px); }
+.ppc-dir-card .tag { font: 700 11px/1 var(--body); text-transform: uppercase; letter-spacing: .08em; color: #ffd600; }
+.ppc-dir-card h3 { margin: 0; font: 400 26px/1.05 Anton, sans-serif; color: #fff; letter-spacing: .01em; }
+.ppc-dir-card p { margin: 0; font-size: 13px; color: #ccc; line-height: 1.45; }
+.ppc-dir-card .slug { font-family: monospace; font-size: 12px; color: #ffd600; margin-top: auto; padding-top: 6px; }
+
+/* Scale longer PPC hero headlines cleanly inside diagonal band on mobile & desktop (no clipping) */
+.ppc-page .poster h1 {
+  font-size: clamp(38px, 8.8vw, 134px);
+  max-width: 100%;
+}
+.ppc-page .poster h1 span:first-child {
+  font-size: clamp(38px, 8.8vw, 134px);
+  white-space: nowrap;
+}
+.ppc-page .poster h1 span:last-child {
+  font-size: clamp(28px, 6.2vw, 94px);
+  white-space: nowrap;
+}
+@media (max-width: 740px) {
+  .ppc-page .poster h1 span:first-child {
+    font-size: clamp(32px, 10.2vw, 52px);
+  }
+  .ppc-page .poster h1 span:last-child {
+    font-size: clamp(24px, 7.6vw, 38px);
+  }
+}

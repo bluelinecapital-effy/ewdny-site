@@ -154,7 +154,7 @@ em{color:var(--highlight);font-weight:500}
 }
 
 /* Blend the moving surf directly into the sky over Manhattan. */
-main:has(.poster){background:radial-gradient(ellipse 95% 19% at 100% 30%,#2a2a2a,transparent),radial-gradient(ellipse 80% 18% at 0 57%,#222222,transparent),radial-gradient(ellipse 95% 16% at 88% 78%,#222222,transparent),black}
+main:has(.poster, .open-shell){background:radial-gradient(ellipse 95% 19% at 100% 30%,#2a2a2a,transparent),radial-gradient(ellipse 80% 18% at 0 57%,#222222,transparent),radial-gradient(ellipse 95% 16% at 88% 78%,#222222,transparent),black}
 @media(min-width:741px){
 .poster{z-index:1;mask-image:linear-gradient(black 67%,transparent 99%),linear-gradient(90deg,black 42%,transparent 64%);pointer-events:none}
 .rescue a{pointer-events:auto}
@@ -166,24 +166,24 @@ main:has(.poster){background:radial-gradient(ellipse 95% 19% at 100% 30%,#2a2a2a
 .dispatch-bar{background:none;bottom:14%;padding:0 5%}
 .dispatch-bar:after{display:none}
 .dispatch a{background:var(--highlight);color:#080808}
-main:has(.poster) .section{background:none;border:0;color:white;padding-block:clamp(48px,6vw,116px)}
-main:has(.poster) .section h2{color:var(--signal)}
-main:has(.poster) .section .eyebrow,.faq-section .icon,.faq-section details[open] summary{color:var(--highlight)}
+main:has(.poster, .open-shell) .section{background:none;border:0;color:white;padding-block:clamp(48px,6vw,116px)}
+main:has(.poster, .open-shell) .section h2{color:var(--signal)}
+main:has(.poster, .open-shell) .section .eyebrow,.faq-section .icon,.faq-section details[open] summary{color:var(--highlight)}
 .faq-section summary,.faq-section .faq-grid p,.selection button,.selection button svg,.filter{color:white}
 .selection button,.filter,.faq-list,.faq-list details{border-color:#ffffff35}
 .selection button[aria-pressed=true],.selection button:hover,.filter.active,.filter:hover{background:linear-gradient(90deg,#ffffff26,transparent);color:var(--highlight)}
 .equipment img,.area-map img{mask-image:linear-gradient(transparent,#080808 13%,#080808 84%,transparent)}
 .care{background:none;border:0}.care h2{font-size:5.1vw}.care p{max-width:39ch}
-main:has(.poster)+.footer{background:#080808;border:0}
+main:has(.poster, .open-shell)+.footer{background:#080808;border:0}
 @media(max-width:740px){
 .dispatch{background:none;height:auto;display:flex;flex-direction:column;padding:0 0 12px}
 .dispatch-title{padding-top:54px}
 .dispatch-bar{position:relative;order:2;bottom:auto;padding:0 7%}
 .care h2{font-size:10.4vw}
 }
-main:has(.poster) .faq-section .faq-grid p{color:#cecece}
-main:has(.poster) .faq-section summary{color:white}
-main:has(.poster) .faq-section details[open] summary,main:has(.poster) .faq-section summary .icon{color:var(--highlight)}
+main:has(.poster, .open-shell) .faq-section .faq-grid p{color:#cecece}
+main:has(.poster, .open-shell) .faq-section summary{color:white}
+main:has(.poster, .open-shell) .faq-section details[open] summary,main:has(.poster, .open-shell) .faq-section summary .icon{color:var(--highlight)}
 @media(min-width:741px){
 .poster{mask-image:linear-gradient(black 96%,transparent 100%),linear-gradient(black 65%,transparent 99%),linear-gradient(90deg,black 43%,transparent 65%);mask-composite:intersect,add,add}
 .dispatch{display:flex;flex-direction:column;align-items:flex-start;justify-content:center}
