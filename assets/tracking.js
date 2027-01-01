@@ -111,6 +111,59 @@
     return 'body';
   }
 
+  // Keep dial links synchronized when Google Ads or CallRail changes the displayed number.
+  var phonePattern = /(?:\+?1[\s.-]*)?(?:\(\d{3}\)|\d{3})[\s.-]*\d{3}[\s.-]*\d{4}/;
+  var displayedPhones = new WeakMap();
+  function phoneDigits(value) {
+    var d = String(value || '').replace(/\D/g, '');
+    if (d.length === 10) d = '1' + d;
+    return d.length === 11 && d.charAt(0) === '1' ? d : '';
+  }
+  function displayedPhone(a) {
+    var m = (a.textContent || '').match(phonePattern);
+    return m ? phoneDigits(m[0]) : '';
+  }
+  function setDialLink(a, digits) {
+    var href = 'tel:+' + digits;
+    if (a.getAttribute('href') !== href) a.setAttribute('href', href);
+    var aria = a.getAttribute('aria-label');
+    if (aria && phonePattern.test(aria)) {
+      var formatted = '(' + digits.slice(1, 4) + ') ' + digits.slice(4, 7) + '-' + digits.slice(7);
+      var next = aria.replace(phonePattern, formatted);
+      if (next !== aria) a.setAttribute('aria-label', next);
+    }
+  }
+  function syncDisplayedPhones(initial) {
+    var links = [].slice.call(document.querySelectorAll('a[href^="tel:"]'));
+    var replacement = '';
+    links.forEach(function (a) {
+      var current = displayedPhone(a);
+      var previous = displayedPhones.has(a) ? displayedPhones.get(a) : phoneDigits(a.getAttribute('href'));
+      displayedPhones.set(a, current);
+      if (!initial && current && current !== previous) {
+        setDialLink(a, current);
+        replacement = current;
+      }
+    });
+    if (replacement) {
+      links.forEach(function (a) {
+        if (!displayedPhone(a)) setDialLink(a, replacement);
+      });
+    }
+  }
+  function initPhoneSync() {
+    syncDisplayedPhones(true);
+    if ('MutationObserver' in window) {
+      new MutationObserver(function () { syncDisplayedPhones(false); })
+        .observe(document.body, {childList:true, subtree:true, characterData:true});
+    }
+  }
+  if (document.body) initPhoneSync();
+  else document.addEventListener('DOMContentLoaded', initPhoneSync);
+  document.addEventListener('click', function (e) {
+    if (e.target && e.target.closest && e.target.closest('a[href^="tel:"]')) syncDisplayedPhones(false);
+  }, true);
+
   // Stage 1 (Micro): call_click — debounced 5s to dedupe accidental double-taps, NEVER counted as a qualified lead or booked job
   // Stages 2-5 (connected_call, qualified_lead, booked_job, job_revenue) are server-side / CallRail / CRM OCI only, deduped by call_id or job_id
   document.addEventListener('click', function (e) {
@@ -143,6 +196,9 @@
     if (typeof window.gtag === 'function') {
       window.gtag('event', 'call_click', payload);
     }
+    if (typeof window.gtag === 'function' && CFG.googleAdsConversionId === 'AW-18668621665') {
+      window.gtag('event', 'conversion', { send_to: 'AW-18668621665/PpRuCM-_0tkdEOGe8sVF' });
+    }
   });
 
   // Conditionally load GTM, GA4/Google Ads, and CallRail DNI ONLY when configured
@@ -156,15 +212,27 @@
       f.parentNode.insertBefore(j, f);
     })(window, document, 'script', 'dataLayer', CFG.gtmContainerId);
   } else if (CFG.ga4MeasurementId || CFG.googleAdsConversionId) {
-    var primaryId = CFG.ga4MeasurementId || CFG.googleAdsConversionId;
-    var s = document.createElement('script');
-    s.async = true;
-    s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(primaryId);
-    document.head.appendChild(s);
-    window.gtag = function () { window.dataLayer.push(arguments); };
-    window.gtag('js', new Date());
-    if (CFG.ga4MeasurementId) window.gtag('config', CFG.ga4MeasurementId);
-    if (CFG.googleAdsConversionId) window.gtag('config', CFG.googleAdsConversionId);
+    if (!window.__ewdnyGtagInitialized) {
+      window.__ewdnyGtagInitialized = true;
+      var primaryId = CFG.ga4MeasurementId || CFG.googleAdsConversionId;
+      if (!document.querySelector('script[src*="googletagmanager.com/gtag/js"]')) {
+        var s = document.createElement('script');
+        s.async = true;
+        s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(primaryId);
+        document.head.appendChild(s);
+      }
+      if (typeof window.gtag !== 'function') {
+        window.gtag = function () { window.dataLayer.push(arguments); };
+      }
+      window.gtag('js', new Date());
+      if (CFG.ga4MeasurementId) window.gtag('config', CFG.ga4MeasurementId);
+      if (CFG.googleAdsConversionId) {
+        window.gtag('config', CFG.googleAdsConversionId);
+        if (CFG.googleAdsConversionId === 'AW-18668621665') {
+          window.gtag('config', 'AW-18668621665/llKwCMy_0tkdEOGe8sVF', { phone_conversion_number: '(516) 970-4641' });
+        }
+      }
+    }
   }
 
   if (CFG.callRailSwapScriptUrl) {
