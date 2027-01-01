@@ -49,7 +49,7 @@ if ('IntersectionObserver' in window && matchMedia('(prefers-reduced-motion: no-
    target.animate([{opacity:.45,transform:target.closest('.care')?'translateY(32px)':'translateX(-5%)'},{opacity:1,transform:'none'}],{duration:950,easing:'cubic-bezier(.18,.72,.2,1)'});
   }
  },{threshold:.12});
- document.querySelectorAll('.care img').forEach(el=>reveal.observe(el));
+ document.querySelectorAll('.care .care-logo-panel, .care > img').forEach(el=>reveal.observe(el));
 }
 
 // Continue the flood reflection into the services section, sampling

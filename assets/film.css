@@ -388,3 +388,53 @@ a:focus-visible,button:focus-visible{outline:3px solid white;outline-offset:3px}
 }
 .header .brand .company-name::first-line,.poster .rescue .partners em,.nav a:hover,.dispatch-title em,.crew h2 em,.care h2 strong{color:var(--signal)}
 .poster h1 span:last-child{color:white}
+
+
+/* Bottom brand panel replacing the water splash image */
+.care .care-logo-panel{
+ position:relative;
+ width:48%;
+ max-width:760px;
+ aspect-ratio:1920/1081;
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ justify-content:center;
+ background:#FFD600;
+ color:#080808;
+ text-align:center;
+ container-type:inline-size;
+ overflow:hidden;
+ padding:24px;
+}
+.care .care-logo-panel img{
+ display:block;
+ width:29cqw;
+ max-width:100%;
+ height:auto;
+ aspect-ratio:1/1;
+ object-fit:contain;
+ flex:none;
+ margin:0;
+ mask-image:none;
+ -webkit-mask-image:none;
+}
+.care .care-logo-name,
+.care .care-logo-tagline{
+ display:block;
+ margin:0;
+ max-width:100%;
+ font-family:Anton,Impact,sans-serif;
+ font-weight:400;
+ text-transform:uppercase;
+ color:#080808;
+ white-space:nowrap;
+}
+.care .care-logo-name{font-size:8.5cqw;line-height:.95;margin-top:-1.5cqw;letter-spacing:.005em}
+.care .care-logo-tagline{font-size:3.2cqw;line-height:1.1;margin-top:1cqw;letter-spacing:.01em}
+@media(max-width:740px){
+ .care .care-logo-panel{width:105%;padding:12px}
+}
+@media(max-width:740px){
+ .care .care-logo-panel + div > h2{margin-top:24px}
+}
